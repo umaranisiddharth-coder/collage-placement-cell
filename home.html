@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto text-center">
+        <h1 class="display-4 mb-4">Welcome to Smart Placement Management System</h1>
+        <p class="lead mb-5">
+            Your one-stop solution for campus placements. Students can find dream jobs,
+            companies can find talented candidates, and our AI system matches the best fit!
+        </p>
+        
+        <div class="row mt-5">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h3 class="card-title">🎓 For Students</h3>
+                        <p class="card-text">
+                            Create your profile, showcase your skills, and get matched with the best job opportunities.
+                        </p>
+                        <a href="{% url 'student_register' %}" class="btn btn-primary">Register as Student</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h3 class="card-title">🏢 For Companies</h3>
+                        <p class="card-text">
+                            Post job openings, find talented students, and manage recruitment easily.
+                        </p>
+                        <a href="{% url 'company_register' %}" class="btn btn-primary">Register as Company</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h3 class="card-title">🤖 AI Matching</h3>
+                        <p class="card-text">
+                            Our smart algorithm matches students with jobs based on skills, CGPA, and eligibility.
+                        </p>
+                        <a href="{% url 'login' %}" class="btn btn-primary">Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

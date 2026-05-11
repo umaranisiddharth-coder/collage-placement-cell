@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                <h4>Welcome, {{ company.company_name }}</h4>
+                <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#postJobModal">+ Post New Job</button>
+            </div>
+            <div class="card-body">
+                <p>{{ company.company_description }}</p>
+                <p><strong>HR Contact:</strong> {{ company.hr_name }} | {{ company.hr_phone }}</p>
+            </div>
+        </div>
+        
+        <!-- My Job Postings -->
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4>My Job Postings</h4>
+            </div>
+            <div class="card-body">
+                {% if jobs %}
+                    {% for job in jobs %}
+                        <div class="job-card mb-3 p-3 border rounded">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <h5>{{ job.job_title }}</h5>
+                                    <p>{{ job.job_description|truncatewords:50 }}</p>
+                                    <p>
+                                        <span class="badge bg-secondary">{{ job.job_type }}</span>
+                                        <span class="badge bg-secondary">{{ job.work_mode }}</span>
+                                        <span class="badge bg-info">💵 {{ job.salary_range }}</span>
+                                        <span class="badge bg-warning">🎯 {{ job.openings }} openings</span>
+                                    </p>
+                                    <p><strong>Deadline:</strong> {{ job.application_deadline }}</p>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <a href="{% url 'view_applications' job.id %}" class="btn btn-info btn-sm">View Applications ({{ job.applications.count }})</a>
+                                    <button class="btn btn-danger btn-sm" disabled>Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p>No jobs posted yet. Click "Post New Job" to get started.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Post Job Modal -->
+<div class="modal fade" id="postJobModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">Post New Job</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="postJobForm" method="POST" action="{% url 'post_job' %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Job Title</label>
+                        <input type="text" name="job_title" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Job Description</label>
+                        <textarea name="job_description" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Required Skills (comma-separated)</label>
+                            <input type="text" name="required_skills" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Job Type</label>
+                            <select name="job_type" class="form-select">
+                                <option>Full Time</option>
+                                <option>Internship</option>
+                                <option>Part Time</option>
+                                <option>Contract</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Work Mode</label>
+                            <select name="work_mode" class="form-select">
+                                <option>On-site</option>
+                                <option>Remote</option>
+                                <option>Hybrid</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Location</label>
+                            <input type="text" name="location" class="form-control">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Minimum CGPA Required</label>
+                            <input type="number" step="0.01" name="min_cgpa" class="form-control" value="6.0" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Minimum Graduation Year</label>
+                            <input type="number" name="min_graduation_year" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Eligible Branches (comma-separated)</label>
+                            <input type="text" name="eligible_branches" class="form-control" placeholder="CS, IT, EC or All" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Salary Range</label>
+                            <input type="text" name="salary_range" class="form-control" placeholder="e.g., 5-8 LPA" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Number of Openings</label>
+                            <input type="number" name="openings" class="form-control" value="1" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Application Deadline</label>
+                            <input type="date" name="application_deadline" class="form-control" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Post Job</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
